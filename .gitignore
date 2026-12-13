@@ -1,0 +1,10 @@
+kanha_secrets.py
+.env
+*.json
+*.wav
+*.mp3
+*.m4a
+__pycache__/
+*.pyc
+*_backup*
+kanha_katha/
