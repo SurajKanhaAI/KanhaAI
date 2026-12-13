@@ -110,12 +110,19 @@ def ask():
 
     if not question or len(question) > 2000:
         return jsonify({"error": "Sawal khali hai ya bahut lamba hai."}), 400
+    if not session.get("user_name") and not session.get("pending_name"):
+        session["pending_name"] = True
+        return jsonify({"answer": "Radhe Radhe! Pehle apna naam batayein."})
 
+    if session.get("pending_name"):
+        session["user_name"] = question[:50]
+        session["pending_name"] = False
+        return jsonify({"answer": "Radhe Radhe " + session["user_name"] + "! Ab main aapka naam yaad rakhungi."})
     try:
         book = search_bhaktmal(question, limit=3)
 
         prompt = (
-            "Tum Kanha AI ho. Saral Hindi mein jawab do. "
+            "Tum Kanha AI ho. Saral Hindi mein jawab do. Aapka naam " + session.get("user_name", "mitra") + " hai. Unhe naam se sambodhit karo. "
             "Bhaktmal ke diye gaye OCR path ko zarurat ke anusaar "
             "sandarbh ke roop mein use karo. Galat jankari mat banao.\n\n"
             "Purani baatcheet:\n" +
