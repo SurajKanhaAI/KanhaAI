@@ -4,9 +4,11 @@ from kanha_knowledge import search_bhaktmal
 import os
 
 app = Flask(__name__)
-app.secret_key = os.urandom(32)
+app.secret_key = os.environ.get("FLASK_SECRET_KEY")
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 API_KEY = os.environ.get("GEMINI_API_KEY")
+app.config["SESSION_COOKIE_SECURE"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 if not API_KEY:
     raise RuntimeError("API_KEY nahi mili. Termux mein API key set karein.")
