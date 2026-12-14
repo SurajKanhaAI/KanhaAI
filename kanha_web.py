@@ -149,5 +149,17 @@ def ask():
         app.logger.exception("Kanha AI request failed")
         return jsonify({"error": "Abhi jawab nahi mil paya. Dobara koshish karein."}), 500
 
+
+@app.route("/sitemap.xml")
+def sitemap():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://kanhaai.onrender.com/</loc>
+    </url>
+</urlset>"""
+    return app.response_class(response=xml, status=200, mimetype="application/xml")
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
