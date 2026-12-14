@@ -19,6 +19,7 @@ HTML = """
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+<meta name="google-site-verification" content="BlvGChRrRI5fJkw5qlPnwMj_opoWizAPYpfrbDkqRgo" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kanha AI</title>
