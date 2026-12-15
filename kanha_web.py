@@ -81,11 +81,20 @@ button {
     border: 0;
     border-radius: 7px;
 }
+
+.poster {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 0 auto 18px;
+    border-radius: 14px;
+}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>🙏 Kanha AI</h1>
+<img src="/static/kanha_poster.png" class="poster" alt="Kanha AI Radha Krishna poster">\n<h1>🙏 Kanha AI</h1>
 <p style="text-align:center">Radhe Radhe! Aapka swagat hai.</p>
 <div id="auth">
     <h2>🙏 Kanha AI Login</h2>
