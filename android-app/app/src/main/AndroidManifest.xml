@@ -4,6 +4,7 @@
     <application
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:label="Kanha AI – Radhe Radhe"
+        android:icon="@drawable/kanha_icon"
         android:usesCleartextTraffic="false">
 
         <activity
